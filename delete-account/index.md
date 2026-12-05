@@ -25,18 +25,21 @@ within **30 days** and reply when it's done.
 ## What is deleted
 
 - your sign-in (email and password);
-- your callsign, rating, stats and leaderboard entry;
+- your username, rating, stats, match history and leaderboard entry;
+- your purchases and their records (Google Play keeps its own record of the payment);
 - your current match and matchmaking entry, and any waiting private game you created.
+
+**Purchases end with your account:** whatever you bought is gone after deletion.
 
 ## What is kept
 
-- **Past matches:** your ID and callsign are replaced with "deleted". Your opponent
+- **Past matches:** your ID and username are replaced with "deleted". Your opponent
   keeps the result, so their history and rating stay correct, but nothing links it to
   you. When both players have deleted their accounts, the match is removed.
 - **Server logs** (which may hold your IP address and player ID), kept by Google for
   30 days, then deleted.
-
-Nothing else is kept.
+- **Ad data** that Google AdMob collected, kept by Google under its own policy. You can
+  reset or delete your advertising ID in Android settings.
 
 ## The SYNC web game
 
