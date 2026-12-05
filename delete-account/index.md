@@ -12,7 +12,8 @@ You can delete your account and its data at any time, with or without the app.
 
 1. Open SYNC and go to **Settings → Account**.
 2. Tap **Delete account**.
-3. Type **DELETE**, tap **Delete permanently**, and confirm your password.
+3. Type **DELETE**, tap **Delete permanently**, and confirm your password, or sign in
+   with Google again if you use Google sign-in.
 
 It takes effect at once. If you're in a match, finish or forfeit it first.
 
@@ -24,7 +25,8 @@ within **30 days** and reply when it's done.
 
 ## What is deleted
 
-- your sign-in (email and password);
+- your sign-in (email and password, and the link to your Google account if you use
+  Google sign-in);
 - your username, rating, stats, match history and leaderboard entry;
 - your purchases and their records (Google Play keeps its own record of the payment);
 - your current match and matchmaking entry, and any waiting private game you created.

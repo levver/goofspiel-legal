@@ -19,6 +19,13 @@ buy Remove ads. We never sell your data.
 - **Email and password.** Handled by Firebase Authentication; we never see your
   password. Firebase also sends your verification and password-reset emails, and stores
   whether your email is verified. Online play needs a verified email.
+- **Sign in with Google (optional).** Instead of a password, you can sign in with your
+  Google account. Google then gives Firebase your email address, your Google account ID
+  and whether Google has verified the email; that counts as a verified email here.
+  Google also sends your Google name and profile photo, which Firebase keeps in the
+  sign-in record; the game never uses or shows them. Your username stays your own
+  choice. If your Google account has the same email as an existing SYNC account, it
+  signs in to that account.
 - **Username.** The name other players see. You choose it, or you get a random one like
   `PLAYER-7KQ2`. It is never taken from your email.
 - **Rating and stats.** Your rating (with its deviation and volatility), matches played
@@ -80,7 +87,7 @@ or crash reporting of our own; the only such data is what AdMob collects (above)
 
 | data | used for |
 |---|---|
-| email, password | signing you in; verification and password-reset emails |
+| email, password, Google account ID | signing you in; verification and password-reset emails |
 | username | showing who you're playing; the leaderboard |
 | rating, stats, match history | matchmaking by skill; the leaderboard; your profile |
 | match records | deciding results fairly on the server; ratings; investigating cheating |
@@ -105,6 +112,8 @@ and your **consent** for personalised ads.
 - **Google (Firebase)** stores and processes the game data for us as our service
   provider. The database and server code run in Google's `europe-west1` region
   (Belgium); sign-in data is handled by Google globally, including in the United States.
+- **Google** knows you use your Google account to sign in to SYNC, if you do. You can
+  remove that at https://myaccount.google.com under your third-party connections.
 - **Google Play** processes your payments under its own terms.
 - **Google (AdMob)** receives the ad data in §1 and uses it under its own privacy policy:
   https://policies.google.com/technologies/partner-sites
@@ -133,7 +142,7 @@ within 30 days.
   https://levver.github.io/goofspiel-legal/delete-account/ or email
   levalbrant@gmail.com from your account's address. We complete it within 30 days.
 
-**What is deleted:** your sign-in, username, rating, stats, match history, leaderboard entry,
+**What is deleted:** your sign-in (including the link to your Google account), username, rating, stats, match history, leaderboard entry,
 purchase records, current match and matchmaking entry, and any waiting private game you created.
 
 **Purchases end with your account.** Deleting your account removes what you bought.
