@@ -4,7 +4,7 @@ title: "SYNC - Privacy Policy"
 
 # SYNC — Privacy Policy
 
-Last updated: 25 November 2026
+Last updated: 5 December 2026
 
 SYNC ("the game", Android package `com.levver.sync`) is made by
 Lev Albrant ("we", "us"). This page explains what the game stores about you, why, and
@@ -78,10 +78,12 @@ legitimate interest in fair play and security.
 - **Nobody else.** We don't sell, rent or share your data, and we don't use it for
   advertising. We disclose data only if the law requires it.
 
-## 4. Shared account with the SYNC web game
+## 4. The SYNC web game
 
-Your account also works in the SYNC web game. Deleting it here deletes your web-game
-profile and leaderboard entry too (see §6 for what stays).
+The SYNC web game is a separate service with its own accounts and data. Deleting your
+account in the app doesn't delete your web-game account. To delete that, email
+levalbrant@gmail.com with the subject "Delete my SYNC web game account". We complete it
+within 30 days.
 
 ## 5. How long we keep it
 
@@ -98,13 +100,12 @@ profile and leaderboard entry too (see §6 for what stays).
   levalbrant@gmail.com from your account's address. We complete it within 30 days.
 
 **What is deleted:** your sign-in, callsign, rating, stats, leaderboard entry, current
-match and matchmaking entry, any waiting private game you created, and your profile
-and leaderboard entry in the SYNC web game.
+match and matchmaking entry, and any waiting private game you created.
 
 **What stays:** in matches you played, your ID and callsign are replaced with
 "deleted". Your opponent keeps the result, so their history and rating stay correct,
 but nothing links it to you. When both players have deleted their accounts, the match
-is removed. Matches you played in the SYNC web game keep the result too, but not your name.
+is removed.
 
 ## 7. Your rights
 

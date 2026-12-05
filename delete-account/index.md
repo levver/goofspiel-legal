@@ -26,18 +26,23 @@ within **30 days** and reply when it's done.
 
 - your sign-in (email and password);
 - your callsign, rating, stats and leaderboard entry;
-- your current match and matchmaking entry, and any waiting private game you created;
-- your profile and leaderboard entry in the SYNC web game, which shares the account.
+- your current match and matchmaking entry, and any waiting private game you created.
 
 ## What is kept
 
 - **Past matches:** your ID and callsign are replaced with "deleted". Your opponent
   keeps the result, so their history and rating stay correct, but nothing links it to
   you. When both players have deleted their accounts, the match is removed.
-- **Past matches in the SYNC web game:** the same. They keep the result, not your name.
 - **Server logs** (which may hold your IP address and player ID), kept by Google for
   30 days, then deleted.
 
 Nothing else is kept.
+
+## The SYNC web game
+
+The web game is a separate service with its own accounts. Deleting your account in the
+app doesn't delete your web-game account. To delete that, email
+**levalbrant@gmail.com** with the subject **"Delete my SYNC web game account"**. We
+complete it within **30 days**.
 
 More detail: [Privacy Policy](https://levver.github.io/goofspiel-legal/privacy/).
