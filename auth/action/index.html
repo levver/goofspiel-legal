@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SYNC</title>
+<!-- Card 130: the Auth action page of SYNC (verify email, reset password, undo an email change). Firebase links here (callbackUri) with ?mode=&oobCode=&apiKey=&lang=.
+     It is copied to levver/goofspiel-legal as auth/action/index.html (the repo of the legal pages: same look). No library, no third-party request but identitytoolkit. -->
+<style>
+  :root { --bg: #0f172a; --panel: #1e293b; --edge: #334155; --text: #e2e8f0; --muted: #94a3b8; --cyan: #22d3ee; --red: #f87171; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; background: var(--bg); color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { width: 100%; max-width: 420px; background: var(--panel); border: 1px solid var(--edge); border-radius: 16px; padding: 32px 24px; text-align: center; }
+  h1.mark { margin: 0 0 24px; font: 700 28px ui-monospace, "Space Mono", Menlo, monospace; letter-spacing: .3em; color: var(--cyan); text-shadow: 0 0 12px rgba(34, 211, 238, .5); }
+  h2 { margin: 0 0 8px; font-size: 22px; }
+  p { margin: 0 0 16px; color: var(--muted); }
+  p.error { color: var(--red); }
+  form { display: grid; gap: 12px; margin-top: 16px; }
+  input { width: 100%; padding: 14px; border-radius: 10px; border: 1px solid var(--edge); background: var(--bg); color: var(--text); font: inherit; }
+  button { padding: 14px; border: 0; border-radius: 10px; background: var(--cyan); color: #0f172a; font: 700 16px ui-monospace, Menlo, monospace; letter-spacing: .1em; cursor: pointer; }
+  button:disabled { opacity: .5; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="mark">SYNC</h1>
+  <section id="busy"><p>One moment...</p></section>
+  <section id="done" hidden><h2 id="done-title"></h2><p id="done-line"></p></section>
+  <section id="failed" hidden><h2>This link didn't work.</h2><p class="error" id="failed-line"></p></section>
+  <section id="reset" hidden>
+    <h2>Choose a new password</h2>
+    <p id="reset-for"></p>
+    <form id="reset-form" autocomplete="off">
+      <input id="pw" type="password" autocomplete="new-password" placeholder="New password" required minlength="8">
+      <p id="pw-hint">At least 8 characters, with a lowercase letter, a capital letter and a number.</p>
+      <p class="error" id="pw-error" hidden></p>
+      <button type="submit" id="pw-save">SAVE PASSWORD</button>
+    </form>
+  </section>
+</main>
+<script>
+"use strict";
+const params = new URLSearchParams(location.search);
+const mode = params.get("mode");
+const oobCode = params.get("oobCode");
+const apiKey = params.get("apiKey");
+const API = "https://identitytoolkit.googleapis.com/v1/accounts:";
+const BACK = "You can go back to SYNC on your phone.";
+const EXPIRED = "This link has expired or was already used. Request a new one in SYNC.";
+
+function show(id) {
+  for (const s of document.querySelectorAll("main > section")) s.hidden = s.id !== id;
+}
+function fail(line) {
+  document.getElementById("failed-line").textContent = line;
+  show("failed");
+}
+function done(title, line) {
+  document.getElementById("done-title").textContent = title;
+  document.getElementById("done-line").textContent = line;
+  show("done");
+}
+// One call; resolves {ok, body}. A network trouble is {ok: false, body: {error: {message: "NETWORK"}}}.
+async function call(method, payload) {
+  try {
+    const res = await fetch(API + method + "?key=" + encodeURIComponent(apiKey), {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+    });
+    return { ok: res.ok, body: await res.json().catch(() => ({})) };
+  } catch (e) {
+    return { ok: false, body: { error: { message: "NETWORK" } } };
+  }
+}
+const reason = (r) => String(r.body?.error?.message ?? "");
+const gone = (r) => /INVALID_OOB_CODE|EXPIRED_OOB_CODE/.test(reason(r));
+
+async function verifyEmail() {
+  const r = await call("update", { oobCode });
+  if (r.ok) return done("Email confirmed.", BACK);
+  fail(gone(r) ? EXPIRED : "Something went wrong. Try the link again in a moment.");
+}
+
+async function undoEmailChange() {
+  const info = await call("resetPassword", { oobCode });
+  if (!info.ok) return fail(gone(info) ? EXPIRED : "Something went wrong. Try the link again in a moment.");
+  const r = await call("update", { oobCode });
+  if (r.ok) return done("Email change undone.", BACK);
+  fail(gone(r) ? EXPIRED : "Something went wrong. Try the link again in a moment.");
+}
+
+async function resetPassword() {
+  const info = await call("resetPassword", { oobCode });  // checks the code and says whose it is, without using it
+  if (!info.ok) return fail(gone(info) ? EXPIRED : "Something went wrong. Try the link again in a moment.");
+  document.getElementById("reset-for").textContent = info.body.email ?? "";
+  show("reset");
+  document.getElementById("reset-form").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const pw = document.getElementById("pw").value;
+    const err = document.getElementById("pw-error");
+    err.hidden = true;
+    if (pw.length < 8 || !/[a-z]/.test(pw) || !/[A-Z]/.test(pw) || !/[0-9]/.test(pw)) {
+      err.textContent = "That password is too weak. Use at least 8 characters with a lowercase letter, a capital letter and a number.";
+      err.hidden = false;
+      return;
+    }
+    const save = document.getElementById("pw-save");
+    save.disabled = true;
+    const r = await call("resetPassword", { oobCode, newPassword: pw });
+    if (r.ok) return done("Password changed.", BACK);
+    save.disabled = false;
+    if (gone(r)) return fail(EXPIRED);
+    err.textContent = /PASSWORD_DOES_NOT_MEET/.test(reason(r)) ? "That password is too weak. Use at least 8 characters with a lowercase letter, a capital letter and a number." : "Something went wrong. Try again in a moment.";
+    err.hidden = false;
+  });
+}
+
+if (!oobCode || !apiKey) fail(EXPIRED);
+else if (mode === "verifyEmail") verifyEmail();
+else if (mode === "resetPassword") resetPassword();
+else if (mode === "recoverEmail") undoEmailChange();
+else fail(EXPIRED);
+</script>
+</body>
+</html>
